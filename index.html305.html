@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3: Schools in the UK & Russia — 20 Игр</title>
+<style>
+  :root {
+    --bg: #f0f7ff;
+    --card: #ffffff;
+    --primary: #ff5e7e;
+    --primary-dark: #e03e5e;
+    --secondary: #4d96ff;
+    --secondary-dark: #2b75e0;
+    --accent: #ffbe0b;
+    --green: #06d6a0;
+    --green-dark: #04b384;
+    --purple: #8338ec;
+    --text: #1e293b;
+    --muted: #64748b;
+    --radius: 20px;
+    --shadow: 0 10px 25px rgba(30, 41, 59, 0.1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #fce7f3 100%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #4d96ff, #8338ec, #ff5e7e);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-size: 1.35rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(6px);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+  .btn-audio {
+    background: #ffbe0b;
+    color: #1e293b;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .btn-audio:hover { transform: scale(1.05); }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .nav-btn {
+    background: white;
+    border: 3px solid transparent;
+    padding: 10px 18px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .nav-btn:hover { transform: translateY(-2px); }
+  .nav-btn.active {
+    background: var(--secondary);
+    color: white;
+    border-color: #1d4ed8;
+  }
+  .container {
+    max-width: 1050px;
+    margin: 0 auto 50px;
+    padding: 0 16px;
+  }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .game-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-bottom: 6px solid var(--secondary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .game-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.14); }
+  .game-card.completed { border-bottom-color: var(--green); background: #f0fdf4; }
+  .game-num {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    width: fit-content;
+    margin-bottom: 8px;
+  }
+  .game-card.completed .game-num { background: var(--green-dark); }
+  .game-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+  .game-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+  .game-stars { font-weight: 800; color: #d97706; font-size: 0.9rem; }
+
+  .play-box {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+  .play-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .btn-back {
+    background: #e2e8f0;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .question-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .opt-btn {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .opt-btn:hover { border-color: var(--secondary); background: #eff6ff; }
+  .opt-btn.correct { background: #dcfce7; border-color: var(--green); color: #166534; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .text-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    border: 3px solid #cbd5e1;
+    border-radius: 14px;
+    font-weight: 600;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--primary-dark); }
+  .btn-secondary {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .feedback {
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    margin-top: 12px;
+    display: none;
+  }
+  .feedback.ok { display: block; background: #dcfce7; color: #166534; }
+  .feedback.err { display: block; background: #fee2e2; color: #991b1b; }
+
+  /* Cheat sheet & Facts */
+  .card-panel {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .vocab-item {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .speak-mini {
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .facts-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .fact-card {
+    border-radius: 20px;
+    padding: 20px;
+    color: #1e293b;
+  }
+  .fact-uk { background: linear-gradient(135deg, #dbeafe, #ede9fe); border: 3px solid #93c5fd; }
+  .fact-ru { background: linear-gradient(135deg, #fce7f3, #fef3c7); border: 3px solid #f9a8d4; }
+
+  /* Gifts */
+  .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .gift-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 3px solid #e2e8f0;
+  }
+  .gift-card.unlocked { border-color: var(--accent); background: #fffbeb; }
+  .gift-icon { font-size: 3.2rem; margin-bottom: 10px; }
+
+  /* Certificate */
+  .cert-wrapper {
+    background: white;
+    border: 12px double #ffbe0b;
+    border-radius: 24px;
+    padding: 36px;
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .cert-title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--purple);
+    margin: 10px 0;
+    letter-spacing: 1px;
+  }
+  .cert-name-input {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed var(--secondary);
+    padding: 6px 12px;
+    color: var(--primary-dark);
+    margin: 14px 0;
+    width: 80%;
+    max-width: 400px;
+  }
+  @media print {
+    header, nav, .no-print { display: none !important; }
+    body { background: white; }
+    .cert-wrapper { box-shadow: none; border-width: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🇬🇧🇷🇺 Spotlight 3: Schools in the UK & Russia</div>
+  <div class="stats-bar">
+    <div class="pill">⭐ Звёзды: <span id="starCount">0</span> / 600</div>
+    <div class="pill">🏆 Игр пройдено: <span id="doneCount">0</span> / 20</div>
+    <button class="btn-audio" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: Выкл</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showTab('games', this)">🎮 20 Игр</button>
+  <button class="nav-btn" onclick="showTab('cheat', this)">📖 Шпаргалка и тексты</button>
+  <button class="nav-btn" onclick="showTab('facts', this)">🌍 Факты о странах</button>
+  <button class="nav-btn" onclick="showTab('gifts', this)">🎁 Сундук подарков</button>
+  <button class="nav-btn" onclick="showTab('cert', this)">🏅 Сертификат</button>
+</nav>
+
+<div class="container">
+  <!-- 20 GAMES TAB -->
+  <div id="tab-games" class="section active">
+    <div id="gamesMenu" class="games-grid"></div>
+    <div id="gameArena" class="play-box" style="display:none;">
+      <div class="play-header">
+        <button class="btn-back" onclick="closeGame()">← К списку игр</button>
+        <div style="font-weight:800; font-size:1.1rem;" id="arenaTitle">Игра</div>
+        <div class="pill" style="background:#fef3c7; color:#b45309;">Вопрос <span id="qStep">1</span> / 3</div>
+      </div>
+      <div id="arenaBody"></div>
+      <div id="arenaFeedback" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET TAB -->
+  <div id="tab-cheat" class="section">
+    <div class="card-panel">
+      <h2>📚 Тексты из учебника (Spotlight 3, стр. 81–82)</h2>
+      <div class="facts-cols">
+        <div class="fact-card fact-uk">
+          <h3>🇬🇧 Schools in the UK <button class="speak-mini" onclick="speakText('Many children in the UK start nursery school at the age of three or four. All children start primary school when they are five and spend six years there. Some children in primary schools wear uniforms.')">🔊</button></h3>
+          <p><strong>EN:</strong> Many children in the UK start nursery school at the age of three or four. All children start primary school when they are five and spend six years there. Some children in primary schools wear uniforms.</p>
+          <p><strong>RU:</strong> Многие дети в Великобритании начинают ходить в детский сад (nursery school) в возрасте трёх или четырёх лет. Все дети идут в начальную школу (primary school), когда им исполняется пять, и проводят там шесть лет. Некоторые дети в начальных школах носят школьную форму.</p>
+          <p><strong>Таблица из учебника:</strong><br>• Nursery school — Age: <strong>3 or 4</strong><br>• Primary school — Age: <strong>5</strong> (6 years)</p>
+        </div>
+        <div class="fact-card fact-ru">
+          <h3>🇷🇺 Primary schools in Russia <button class="speak-mini" onclick="speakText('Children in Russia spend 4 years in primary school. Most schools in Russia have numbers, not names, and in some schools students wear uniforms. Every school has got classrooms, a gym, a computer room, a library and a canteen. Students have 4 to 5 lessons a day and the subjects they have are: Russian, Russian reading, maths, English, computing, art, technology and PE. During the breaks the children play games and relax. After the lessons some students stay at school and do homework with their teachers because their parents are at work.')">🔊</button></h3>
+          <p><strong>EN:</strong> Children in Russia spend 4 years in primary school. Most schools in Russia have numbers, not names, and in some schools students wear uniforms. Every school has got classrooms, a gym, a computer room, a library and a canteen. Students have 4–5 lessons a day and the subjects they have are: Russian, Russian reading, maths, English, computing, art, technology and PE. During the breaks the children play games and relax. After the lessons some students stay at school and do homework with their teachers because their parents are at work.</p>
+          <p><strong>RU:</strong> Дети в России учатся в начальной школе 4 года. У большинства школ в России есть номера, а не названия, и в некоторых школах ученики носят форму. В каждой школе есть классные комнаты, спортзал, кабинет информатики, библиотека и столовая. У учеников 4–5 уроков в день: русский язык, литературное чтение, математика, английский язык, информатика, ИЗО, технология и физкультура. На переменах дети играют в игры и отдыхают. После уроков некоторые ученики остаются в школе и делают домашнее задание с учителями, потому что их родители на работе.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <h2>🗣️ Словарь-шпаргалка (нажми 🔊 для озвучки)</h2>
+      <div class="vocab-grid" id="vocabList"></div>
+    </div>
+  </div>
+
+  <!-- FACTS TAB -->
+  <div id="tab-facts" class="section">
+    <div class="card-panel">
+      <h2>🌍 Интересные факты о школах Великобритании и России</h2>
+      <div class="facts-cols">
+        <div class="fact-card fact-uk">
+          <h3>🇬🇧 Великобритания (The UK)</h3>
+          <ul>
+            <li><strong>Названия вместо номеров:</strong> Британские школы носят имена известных людей, святых или названия улиц и районов (например, <em>St. Mary’s Primary School</em>).</li>
+            <li><strong>В школу в 5 лет:</strong> Дети начинают учиться в начальной школе (Primary school) в 5 лет и учатся там целых 6 лет.</li>
+            <li><strong>Школьная форма:</strong> В большинстве британских школ форма обязательна — часто это джемпер или пиджак с эмблемой школы и галстук.</li>
+            <li><strong>Триместры:</strong> Учебный год делится не на 4 четверти, а на 3 триместра (осенний, весенний и летний).</li>
+            <li><strong>Ланч-боксы:</strong> Многие ученики приносят обед из дома в красивых ланч-боксах или обедают в столовой (canteen).</li>
+          </ul>
+        </div>
+        <div class="fact-card fact-ru">
+          <h3>🇷🇺 Россия (Russia)</h3>
+          <ul>
+            <li><strong>Номера школ:</strong> Почти все школы в России имеют порядковый номер (например, Школа № 15), хотя некоторым присваивают имена героев и писателей.</li>
+            <li><strong>4 года в начальной школе:</strong> В России в начальной школе (1–4 классы) учатся 4 года, начиная с 6,5–7 лет.</li>
+            <li><strong>День знаний:</strong> Учебный год всегда начинается 1 сентября с торжественной линейки, первого звонка и букетов для учителей.</li>
+            <li><strong>Группа продлённого дня:</strong> После 4–5 основных уроков ребята могут остаться в школе («продлёнка»), чтобы погулять и сделать домашнее задание с учителем.</li>
+            <li><strong>Дневники и оценки:</strong> Успехи оцениваются по пятибалльной шкале, где пятёрка — высший балл!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFTS TAB -->
+  <div id="tab-gifts" class="section">
+    <div class="card-panel">
+      <h2>🎁 Сундук с подарками</h2>
+      <p>Зарабатывай звёзды в 20 играх и открывай призы! Выбери свой главный подарок, когда соберёшь достаточно звёзд.</p>
+      <div class="gifts-grid" id="giftsGrid"></div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE TAB -->
+  <div id="tab-cert" class="section">
+    <div class="cert-wrapper">
+      <div style="font-size:3rem;">🏅🇬🇧⭐🇷🇺🏅</div>
+      <div class="cert-title">СЕРТИФИКАТ ЗНАТОКА</div>
+      <p style="font-size:1.1rem; color:var(--muted);">Настоящим подтверждается, что</p>
+      <input type="text" id="studentName" class="cert-name-input" placeholder="Введи своё имя и фамилию" value="Ученик(ца) 3 класса">
+      <p style="font-size:1.1rem; line-height:1.6;">
+        успешно прошёл(а) интерактивный курс по учебнику <strong>Spotlight 3</strong><br>
+        по теме <strong>«Schools in the UK & Primary schools in Russia»</strong><br>
+        и набрал(а) <strong style="color:var(--primary); font-size:1.3rem;"><span id="certStars">0</span> / 600 звёзд</strong>!
+      </p>
+      <div id="certGiftBadge" style="margin:14px 0; font-weight:800; color:var(--green-dark);"></div>
+      <p style="color:var(--muted); font-size:0.95rem;">Дата: <span id="certDate"></span></p>
+      <button class="btn-primary no-print" onclick="window.print()">🖨️ Распечатать или сохранить в PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- DATA ---
+const VOCAB = [
+  { en: "nursery school", ru: "детский сад" },
+  { en: "primary school", ru: "начальная школа" },
+  { en: "uniform", ru: "школьная форма" },
+  { en: "classroom", ru: "классная комната" },
+  { en: "gym", ru: "спортзал" },
+  { en: "computer room", ru: "кабинет информатики" },
+  { en: "library", ru: "библиотека" },
+  { en: "canteen", ru: "столовая" },
+  { en: "break", ru: "перемена" },
+  { en: "Russian", ru: "русский язык" },
+  { en: "Russian reading", ru: "литературное чтение" },
+  { en: "maths", ru: "математика" },
+  { en: "English", ru: "английский язык" },
+  { en: "computing", ru: "информатика" },
+  { en: "art", ru: "ИЗО (рисование)" },
+  { en: "technology", ru: "технология (труд)" },
+  { en: "PE", ru: "физкультура" },
+  { en: "homework", ru: "домашнее задание" },
+  { en: "relax", ru: "отдыхать" },
+  { en: "age", ru: "возраст" }
+];
+
+const GAMES = [
+  {
+    id: 1, title: "Возраст в UK", desc: "Заполни таблицу со стр. 81",
+    qs: [
+      { type: "mc", q: "В каком возрасте дети идут в Nursery school в Великобритании?", opts: ["3 or 4", "6 or 7", "10 or 11"], a: "3 or 4" },
+      { type: "mc", q: "Во сколько лет все дети в UK идут в Primary school?", opts: ["5", "7", "3"], a: "5" },
+      { type: "mc", q: "Сколько лет британские дети учатся в Primary school?", opts: ["6 years", "4 years", "2 years"], a: "6 years" }
+    ]
+  },
+  {
+    id: 2, title: "Yes или No (Упр. 1)", desc: "Согласись или не согласись по тексту о России",
+    qs: [
+      { type: "mc", q: "Children in Russia spend 4 years in primary school.", opts: ["Yes", "No"], a: "Yes" },
+      { type: "mc", q: "Most schools in Russia have names, not numbers.", opts: ["Yes", "No"], a: "No" },
+      { type: "mc", q: "Students in Russia have six lessons a day.", opts: ["Yes", "No"], a: "No" }
+    ]
+  },
+  {
+    id: 3, title: "Школьные помещения", desc: "Угадай кабинет по описанию",
+    qs: [
+      { type: "mc", q: "Где ученики бегают, прыгают и занимаются физкультурой (PE)?", opts: ["a gym", "a library", "a canteen"], a: "a gym" },
+      { type: "mc", q: "Где ребята обедают на перемене?", opts: ["a canteen", "a computer room", "a gym"], a: "a canteen" },
+      { type: "mc", q: "Где ученики берут книги для чтения?", opts: ["a library", "a gym", "a canteen"], a: "a library" }
+    ]
+  },
+  {
+    id: 4, title: "Переводчик: Школа", desc: "Переведи слова на русский",
+    qs: [
+      { type: "mc", q: "Как переводится «primary school»?", opts: ["начальная школа", "детский сад", "спортзал"], a: "начальная школа" },
+      { type: "mc", q: "Как переводится «uniform»?", opts: ["школьная форма", "перемена", "библиотека"], a: "школьная форма" },
+      { type: "mc", q: "Как переводится «nursery school»?", opts: ["детский сад", "столовая", "кабинет информатики"], a: "детский сад" }
+    ]
+  },
+  {
+    id: 5, title: "Школьные предметы", desc: "Выбери правильный перевод предмета",
+    qs: [
+      { type: "mc", q: "Какой предмет называется «Russian reading»?", opts: ["литературное чтение", "русский язык", "технология"], a: "литературное чтение" },
+      { type: "mc", q: "Какой предмет называется «computing»?", opts: ["информатика", "математика", "ИЗО"], a: "информатика" },
+      { type: "mc", q: "Какой предмет называется «PE»?", opts: ["физкультура", "английский язык", "технология"], a: "физкультура" }
+    ]
+  },
+  {
+    id: 6, title: "Аудирование: Послушай!", desc: "Нажми на динамик и выбери слово",
+    qs: [
+      { type: "listen", speak: "canteen", q: "Послушай слово и выбери его перевод:", opts: ["столовая", "библиотека", "перемена"], a: "столовая" },
+      { type: "listen", speak: "classroom", q: "Послушай слово и выбери его перевод:", opts: ["классная комната", "спортзал", "форма"], a: "классная комната" },
+      { type: "listen", speak: "homework", q: "Послушай слово и выбери его перевод:", opts: ["домашнее задание", "возраст", "математика"], a: "домашнее задание" }
+    ]
+  },
+  {
+    id: 7, title: "Вставь слово (UK)", desc: "Дополни предложения из текста о Великобритании",
+    qs: [
+      { type: "mc", q: "Many children in the UK start ___ school at the age of three or four.", opts: ["nursery", "secondary", "high"], a: "nursery" },
+      { type: "mc", q: "All children start primary school when they are ___.", opts: ["five", "seven", "ten"], a: "five" },
+      { type: "mc", q: "Some children in primary schools wear ___.", opts: ["uniforms", "hats", "jeans"], a: "uniforms" }
+    ]
+  },
+  {
+    id: 8, title: "Вставь слово (Russia)", desc: "Дополни предложения из текста о России",
+    qs: [
+      { type: "mc", q: "Most schools in Russia have ___, not names.", opts: ["numbers", "letters", "colours"], a: "numbers" },
+      { type: "mc", q: "During the ___ the children play games and relax.", opts: ["breaks", "lessons", "nights"], a: "breaks" },
+      { type: "mc", q: "After the lessons some students do ___ with their teachers.", opts: ["homework", "sports", "dinner"], a: "homework" }
+    ]
+  },
+  {
+    id: 9, title: "Найди лишнее слово", desc: "Какое слово не подходит к остальным?",
+    qs: [
+      { type: "mc", q: "Найди лишнее (помещения и предмет):", opts: ["maths", "gym", "library", "canteen"], a: "maths" },
+      { type: "mc", q: "Найди лишнее (предметы и место):", opts: ["canteen", "art", "English", "PE"], a: "canteen" },
+      { type: "mc", q: "Найди лишнее (возраст в UK и лишнее число):", opts: ["twenty", "three", "four", "five"], a: "twenty" }
+    ]
+  },
+  {
+    id: 10, title: "Великобритания или Россия?", desc: "О какой стране этот факт?",
+    qs: [
+      { type: "mc", q: "Дети учатся в начальной школе 6 лет.", opts: ["UK (Великобритания)", "Russia (Россия)"], a: "UK (Великобритания)" },
+      { type: "mc", q: "У большинства школ есть номера, а не названия.", opts: ["Russia (Россия)", "UK (Великобритания)"], a: "Russia (Россия)" },
+      { type: "mc", q: "Дети идут в начальную школу в 5 лет.", opts: ["UK (Великобритания)", "Russia (Россия)"], a: "UK (Великобритания)" }
+    ]
+  },
+  {
+    id: 11, title: "Собери слово (Анаграммы)", desc: "Напиши правильное английское слово",
+    qs: [
+      { type: "input", q: "Собери слово из букв: M - Y - G (спортзал)", a: "gym" },
+      { type: "input", q: "Собери слово из букв: T - R - A (рисование)", a: "art" },
+      { type: "input", q: "Собери слово из букв: E - G - A (возраст)", a: "age" }
+    ]
+  },
+  {
+    id: 12, title: "Диалог о твоей школе", desc: "Выбери правильный ответ на вопросы упр. 2",
+    qs: [
+      { type: "mc", q: "Have you got a uniform at school?", opts: ["Yes, I have. / No, I haven't.", "Yes, I am.", "It's five."], a: "Yes, I have. / No, I haven't." },
+      { type: "mc", q: "Is your classroom big?", opts: ["Yes, it is. / No, it isn't.", "Yes, I have.", "I like maths."], a: "Yes, it is. / No, it isn't." },
+      { type: "mc", q: "What can you do during the breaks?", opts: ["I can play games and relax.", "I am in Year 3.", "My school is number 5."], a: "I can play games and relax." }
+    ]
+  },
+  {
+    id: 13, title: "Пропущенные буквы", desc: "Впиши слово полностью без пропусков",
+    qs: [
+      { type: "input", q: "Допиши слово (математика): m _ t h s", a: "maths" },
+      { type: "input", q: "Допиши слово (перемена): b r _ a k", a: "break" },
+      { type: "input", q: "Допиши слово (отдыхать): r e l _ x", a: "relax" }
+    ]
+  },
+  {
+    id: 14, title: "Аудирование: Предметы", desc: "Послушай название урока и выбери его",
+    qs: [
+      { type: "listen", speak: "technology", q: "Какой предмет прозвучал?", opts: ["technology", "computing", "Russian"], a: "technology" },
+      { type: "listen", speak: "Russian reading", q: "Какой предмет прозвучал?", opts: ["Russian reading", "English", "maths"], a: "Russian reading" },
+      { type: "listen", speak: "computer room", q: "Какое место в школе прозвучало?", opts: ["computer room", "nursery school", "library"], a: "computer room" }
+    ]
+  },
+  {
+    id: 15, title: "Расписание уроков", desc: "Сколько уроков в день в России?",
+    qs: [
+      { type: "mc", q: "Сколько уроков в день у учеников начальной школы в России по тексту?", opts: ["4–5 lessons a day", "8–9 lessons a day", "1–2 lessons a day"], a: "4–5 lessons a day" },
+      { type: "mc", q: "Сколько лет дети в России проводят в начальной школе?", opts: ["4 years", "6 years", "3 years"], a: "4 years" },
+      { type: "mc", q: "Почему некоторые ребята остаются делать уроки в школе?", opts: ["Because their parents are at work", "Because they have no home", "Because they don't like breaks"], a: "Because their parents are at work" }
+    ]
+  },
+  {
+    id: 16, title: "Переведи на английский", desc: "Напиши английское слово по-русски подсказке",
+    qs: [
+      { type: "input", q: "Напиши по-английски: библиотека", a: "library" },
+      { type: "input", q: "Напиши по-английски: столовая", a: "canteen" },
+      { type: "input", q: "Напиши по-английски: школьная форма", a: "uniform" }
+    ]
+  },
+  {
+    id: 17, title: "Правда или ложь о странах", desc: "Проверь свои знания интересных фактов",
+    qs: [
+      { type: "mc", q: "В Великобритании учебный год делится на 3 триместра.", opts: ["Правда", "Ложь"], a: "Правда" },
+      { type: "mc", q: "В России учебный год начинается 1 октября.", opts: ["Ложь", "Правда"], a: "Ложь" },
+      { type: "mc", q: "В Великобритании школы чаще носят названия, а не номера.", opts: ["Правда", "Ложь"], a: "Правда" }
+    ]
+  },
+  {
+    id: 18, title: "Собери фразу", desc: "Выбери грамматически верное предложение",
+    qs: [
+      { type: "mc", q: "Как правильно сказать «В каждой школе есть спортзал»?", opts: ["Every school has got a gym.", "Every school have got gym.", "Every school is gym."], a: "Every school has got a gym." },
+      { type: "mc", q: "Как правильно сказать «На переменах дети играют в игры»?", opts: ["During the breaks children play games.", "During the breaks children plays game.", "At breaks children playing."], a: "During the breaks children play games." },
+      { type: "mc", q: "Как правильно сказать «Некоторые дети носят форму»?", opts: ["Some children wear uniforms.", "Some child wears uniform.", "Some children wearing uniform."], a: "Some children wear uniforms." }
+    ]
+  },
+  {
+    id: 19, title: "Блиц-викторина", desc: "Быстрые вопросы по двум текстам",
+    qs: [
+      { type: "mc", q: "3 + 4 = ? Какой возраст соответствует Nursery school?", opts: ["3 or 4", "5", "6"], a: "3 or 4" },
+      { type: "mc", q: "На каком уроке мы рисуем красками и карандашами?", opts: ["Art", "PE", "Computing"], a: "Art" },
+      { type: "mc", q: "На каком уроке мы работаем на компьютере?", opts: ["Computing", "Russian reading", "Technology"], a: "Computing" }
+    ]
+  },
+  {
+    id: 20, title: "Финальный супер-экзамен", desc: "Главная проверка знаний Spotlight 3!",
+    qs: [
+      { type: "mc", q: "Сравни: в UK в начальной школе учатся 6 лет, а в России — ...", opts: ["4 years", "5 years", "3 years"], a: "4 years" },
+      { type: "mc", q: "Какого помещения НЕТ в списке из текста о России?", opts: ["swimming pool (бассейн)", "computer room", "library"], a: "swimming pool (бассейн)" },
+      { type: "input", q: "Напиши по-английски слово «перемена»:", a: "break" }
+    ]
+  }
+];
+
+const GIFTS = [
+  { id: 1, stars: 60, icon: "🎒", name: "Волшебный рюкзак отличника" },
+  { id: 2, stars: 150, icon: "🚌", name: "Лондонский красный автобус" },
+  { id: 3, stars: 250, icon: "🧸", name: "Медвежонок Паддингтон" },
+  { id: 4, stars: 360, icon: "🚀", name: "Космическая ракета знаний" },
+  { id: 5, stars: 480, icon: "🏆", name: "Золотой кубок Spotlight" },
+  { id: 6, stars: 600, icon: "👑", name: "Корона Короля/Королевы Английского" }
+];
+
+// --- STATE ---
+let completedGames = JSON.parse(localStorage.getItem("sp3_uk_ru_done") || "[]");
+let selectedGift = localStorage.getItem("sp3_uk_ru_gift") || "";
+let currentGame = null;
+let currentQIndex = 0;
+
+// --- AUDIO ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+
+function playTone(freq, duration = 0.2, type = "sine") {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+  if (musicPlaying) {
+    clearInterval(musicInterval);
+    musicPlaying = false;
+    btn.textContent = "🎵 Музыка: Выкл";
+  } else {
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 783.99];
+    let step = 0;
+    musicPlaying = true;
+    btn.textContent = "🎵 Музыка: Вкл";
+    playTone(melody[0], 0.25, "triangle");
+    musicInterval = setInterval(() => {
+      step = (step + 1) % melody.length;
+      playTone(melody[step], 0.25, "triangle");
+    }, 450);
+  }
+}
+
+function speakText(text) {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// --- NAVIGATION & RENDER ---
+function showTab(tabId, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (tabId === "gifts") renderGifts();
+  if (tabId === "cert") updateCert();
+}
+
+function updateStats() {
+  const stars = completedGames.length * 30;
+  document.getElementById("starCount").textContent = stars;
+  document.getElementById("doneCount").textContent = completedGames.length;
+  document.getElementById("certStars").textContent = stars;
+  renderGamesMenu();
+}
+
+function renderGamesMenu() {
+  const menu = document.getElementById("gamesMenu");
+  menu.innerHTML = "";
+  GAMES.forEach(g => {
+    const done = completedGames.includes(g.id);
+    const card = document.createElement("div");
+    card.className = "game-card" + (done ? " completed" : "");
+    card.innerHTML = `
+      <div>
+        <div class="game-num">${done ? "✅ Пройдено" : "Игра #" + g.id}</div>
+        <div class="game-title">${g.title}</div>
+        <div class="game-desc">${g.desc}</div>
+      </div>
+      <div class="game-stars">${done ? "⭐ 30 / 30 звёзд" : "☆ 30 звёзд"}</div>
+    `;
+    card.onclick = () => startGame(g.id);
+    menu.appendChild(card);
+  });
+}
+
+function startGame(id) {
+  currentGame = GAMES.find(g => g.id === id);
+  currentQIndex = 0;
+  document.getElementById("gamesMenu").style.display = "none";
+  document.getElementById("gameArena").style.display = "block";
+  document.getElementById("arenaTitle").textContent = `Игра #${currentGame.id}: ${currentGame.title}`;
+  renderQuestion();
+}
+
+function closeGame() {
+  document.getElementById("gameArena").style.display = "none";
+  document.getElementById("gamesMenu").style.display = "grid";
+}
+
+function renderQuestion() {
+  const qObj = currentGame.qs[currentQIndex];
+  document.getElementById("qStep").textContent = currentQIndex + 1;
+  const fb = document.getElementById("arenaFeedback");
+  fb.className = "feedback";
+  fb.textContent = "";
+
+  const body = document.getElementById("arenaBody");
+  let html = `<div class="question-text">${qObj.q}</div>`;
+
+  if (qObj.type === "listen") {
+    html += `<div style="margin-bottom:16px;"><button class="btn-secondary" onclick="speakText('${qObj.speak}')">🔊 Послушать слово ещё раз</button></div>`;
+    setTimeout(() => speakText(qObj.speak), 200);
+  }
+
+  if (qObj.type === "mc" || qObj.type === "listen") {
+    html += `<div class="options-grid">`;
+    qObj.opts.forEach(opt => {
+      html += `<button class="opt-btn" onclick="checkMC(this, '${opt.replace(/'/g, "\'")}')">${opt}</button>`;
+    });
+    html += `</div>`;
+  } else if (qObj.type === "input") {
+    html += `
+      <div class="input-row">
+        <input type="text" id="ansInput" class="text-input" placeholder="Введи ответ на английском..." onkeydown="if(event.key==='Enter') checkInput()">
+        <button class="btn-primary" onclick="checkInput()">Проверить</button>
+      </div>
+    `;
+  }
+  body.innerHTML = html;
+}
+
+function checkMC(btn, chosen) {
+  const qObj = currentGame.qs[currentQIndex];
+  const fb = document.getElementById("arenaFeedback");
+  if (chosen === qObj.a) {
+    btn.classList.add("correct");
+    playTone(880, 0.25);
+    fb.className = "feedback ok";
+    fb.textContent = "🎉 Отлично! Правильный ответ!";
+    setTimeout(nextStep, 900);
+  } else {
+    btn.classList.add("wrong");
+    playTone(220, 0.3, "sawtooth");
+    fb.className = "feedback err";
+    fb.textContent = "❌ Попробуй ещё раз! Подсказка есть в разделе «Шпаргалка».";
+  }
+}
+
+function checkInput() {
+  const val = document.getElementById("ansInput").value.trim().toLowerCase();
+  const qObj = currentGame.qs[currentQIndex];
+  const fb = document.getElementById("arenaFeedback");
+  if (val === qObj.a.toLowerCase()) {
+    playTone(880, 0.25);
+    fb.className = "feedback ok";
+    fb.textContent = "🎉 Супер! Всё верно!";
+    setTimeout(nextStep, 900);
+  } else {
+    playTone(220, 0.3, "sawtooth");
+    fb.className = "feedback err";
+    fb.textContent = "❌ Пока неточно. Проверь буквы в шпаргалке и попробуй снова!";
+  }
+}
+
+function nextStep() {
+  currentQIndex++;
+  if (currentQIndex < currentGame.qs.length) {
+    renderQuestion();
+  } else {
+    if (!completedGames.includes(currentGame.id)) {
+      completedGames.push(currentGame.id);
+      localStorage.setItem("sp3_uk_ru_done", JSON.stringify(completedGames));
+    }
+    updateStats();
+    playTone(523.25, 0.15);
+    setTimeout(() => playTone(659.25, 0.15), 150);
+    setTimeout(() => playTone(783.99, 0.3), 300);
+
+    document.getElementById("arenaFeedback").className = "feedback";
+    document.getElementById("arenaBody").innerHTML = `
+      <div style="text-align:center; padding:20px;">
+        <div style="font-size:3.5rem;">🌟🎉🌟</div>
+        <h3>Поздравляем! Игра #${currentGame.id} пройдена!</h3>
+        <p style="font-size:1.1rem;">Ты заработал(а) <strong>+30 звёзд</strong> в копилку!</p>
+        <button class="btn-primary" onclick="closeGame()">Выбрать следующую игру</button>
+      </div>
+    `;
+  }
+}
+
+function renderVocab() {
+  const list = document.getElementById("vocabList");
+  list.innerHTML = VOCAB.map(v => `
+    <div class="vocab-item">
+      <div>
+        <div style="font-weight:800; color:var(--secondary-dark);">${v.en}</div>
+        <div style="font-size:0.9rem; color:var(--muted);">${v.ru}</div>
+      </div>
+      <button class="speak-mini" onclick="speakText('${v.en}')" title="Послушать">🔊</button>
+    </div>
+  `).join("");
+}
+
+function renderGifts() {
+  const stars = completedGames.length * 30;
+  const grid = document.getElementById("giftsGrid");
+  grid.innerHTML = GIFTS.map(g => {
+    const unlocked = stars >= g.stars;
+    const isChosen = selectedGift === g.name;
+    return `
+      <div class="gift-card ${unlocked ? "unlocked" : ""}">
+        <div class="gift-icon">${unlocked ? g.icon : "🔒"}</div>
+        <div style="font-weight:800; margin-bottom:6px;">${g.name}</div>
+        <div style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">Нужно звёзд: ⭐ ${g.stars}</div>
+        ${unlocked
+          ? `<button class="btn-secondary" onclick="chooseGift('${g.name}')">${isChosen ? "✅ Выбран для сертификата" : "Выбрать подарок"}</button>`
+          : `<span style="font-size:0.85rem; font-weight:700; color:#94a3b8;">Собери ещё звёзды</span>`
+        }
+      </div>
+    `;
+  }).join("");
+}
+
+function chooseGift(name) {
+  selectedGift = name;
+  localStorage.setItem("sp3_uk_ru_gift", name);
+  renderGifts();
+  updateCert();
+}
+
+function updateCert() {
+  const stars = completedGames.length * 30;
+  document.getElementById("certStars").textContent = stars;
+  document.getElementById("certDate").textContent = new Date().toLocaleDateString("ru-RU");
+  const badge = document.getElementById("certGiftBadge");
+  badge.textContent = selectedGift ? `🎁 Заслуженный приз: ${selectedGift}` : "";
+}
+
+// Init
+renderVocab();
+updateStats();
+updateCert();
+</script>
+</body>
+</html>
